@@ -2,6 +2,7 @@ const assert = require("node:assert");
 const { describe, it } = require("node:test");
 const { numberToWords } = require("../src/number_to_words");
 const { numberToRoman, romanToNumber } = require("../src/roman_numerals");
+const { dateDifference } = require("../src/date_difference");
 
 describe("Number to Words", () => {
   it("0 should return Zero", () => {
@@ -255,5 +256,59 @@ describe("Roman to Number", () => {
 
   it("MMMCMXCIX should return 3999", () => {
     assert.strictEqual(romanToNumber("MMMCMXCIX"), 3999);
+  });
+});
+
+describe("Date difference", () => {
+  it("15 March 2024 and 20 April 2024 should return 36 days", () => {
+    assert.strictEqual(dateDifference("15 March 2024", "20 April 2024"), 36);
+  });
+
+  it("29 February 2020 and 1 March 2024 should return 1462 days", () => {
+    assert.strictEqual(
+      dateDifference("29 February 2020", "1 March 2024"),
+      1462,
+    );
+  });
+
+  it("31 December 1999 and 1 January 2025 should return 9133 days", () => {
+    assert.strictEqual(
+      dateDifference("31 December 1999", "1 January 2025"),
+      9133,
+    );
+  });
+
+  it("28 February 2024 and 31 December 2024 should return 307 days", () => {
+    assert.strictEqual(
+      dateDifference("28 February 2024", "31 December 2024"),
+      307,
+    );
+  });
+
+  it("15 August 1947 and 26 January 2025 should return 28289 days", () => {
+    assert.strictEqual(
+      dateDifference("15 August 1947", "26 January 2025"),
+      28289,
+    );
+  });
+
+  it("Same dates should return 0 days", () => {
+    assert.strictEqual(dateDifference("15 March 2024", "15 March 2024"), 0);
+  });
+
+  it("Consecutive dates should return 1 day", () => {
+    assert.strictEqual(dateDifference("31 December 2024", "1 January 2025"), 1);
+  });
+
+  it("Leap day and the following day should return 1 day", () => {
+    assert.strictEqual(dateDifference("29 February 2024", "1 March 2024"), 1);
+  });
+
+  it("28 February 1900 and 1 March 1900 should return 1 day", () => {
+    assert.strictEqual(dateDifference("28 February 1900", "1 March 1900"), 1);
+  });
+
+  it("28 February 2000 and 1 March 2000 should return 2 days", () => {
+    assert.strictEqual(dateDifference("28 February 2000", "1 March 2000"), 2);
   });
 });
